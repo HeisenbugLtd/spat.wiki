@@ -57,5 +57,3 @@ Analyzed_Entity: Proofs | Flows | The_Tree
 For the initially intended purpose, the tree to store this information is a good solution, albeit rather redundant at times.
 
 Entities are referenced through a hash table, which gives us access to the tree associated with this entity. Each `Flow_Item` or `Proof_Item` contains the source location and collects information about it's children, so information about maximum or total proof times is easily accessible without needing to work through the tree.
-
-# [[Implementation Issues]]
