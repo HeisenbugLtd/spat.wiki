@@ -12,7 +12,6 @@ SPAT.Entity.T (abstract) - Denotes some kind of entity
 + SPAT.Proof_Attempt.T - A proof attempt.
 + SPAT.Timing_Item - A timing object (global timings for a file)
 ```
-**TODO** ***`SPAT.Entity_Line.T` and `SPAT.Entity_Location.T` should be `abstract`, we never instantiate objects of this type.***
 
 These types map more or less directly to the JSON objects in the `.spark` files.
 
@@ -23,8 +22,6 @@ Parsed data is stored on a per entity basis in the `SPARK_Info.T` type in a hash
 ### Structure of an `Analyzed_Entity`
 
 First of all, the stupid thing: Each entity stores the name of the file where it comes from. For now, the only time this field is needed is when trying to collect the timing data from a `SPARK 2020` file (the `2019` version had a global timings field, so there this wasn't needed).
-
-**TODO** ***Optimize this to provide cross-reference information between entities and files.***
 
 Each instance of an `Analyzed_Entity` contains a single tree (`Multiway_Tree`) which stores all entities. The nodes where certain entities start are marked with what I call *Sentinel* elements which collect information about their children. To simplify direct access, the `Cursor` to each of these *Sentinel* nodes is stored.
 
