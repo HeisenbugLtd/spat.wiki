@@ -3,16 +3,7 @@
 All data types denoting an entity extracted from the JSON files are derived from a single `abstract tagged type` in `SPAT.Entity`.
 
 ## Inheritance Tree
-```
-SPAT.Entity.T (abstract) - Denotes some kind of entity
-+- SPAT.Entity_Line.T - Denotes an entity from a file with line information
-|  +- SPAT.Entity_Location.T - Denotes an entity from a file with line and column information
-|     +- SPAT.Flow_Item.T - A flow information entity.
-|     +- SPAT.Proof_Item.T - A proof item (aka. VC, or Verification Condition)
-+ SPAT.Proof_Attempt.T - A proof attempt.
-+ SPAT.Timing_Item - A timing object (global timings for a file)
-```
-
+![Inheritance Tree](https://raw.githubusercontent.com/HeisenbugLtd/spat/xrefs_%2326/doc/inheritance-tree.png)
 These types map more or less directly to the JSON objects in the `.spark` files.
 
 ## Putting it together
