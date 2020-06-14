@@ -19,27 +19,8 @@ Each instance of an `Analyzed_Entity` contains a single tree (`Multiway_Tree`) w
 The tricky part was that each `Proof_Item.T` has children, too, these are instances of  `Proof_Attempts.T`, corresponding to a path taken by the prover to prove it. An early version stored these within `Proof_Item.T` which is a logical solution, but this deemed inflexible, and relatively complex. So, instead, these items are stored within the same tree (which, honestly, was a bit of a headache to implement due to the way objects are being created, see `SPAT.Proof_Item.Add_To_Tree`). As with the other nodes, the hierarchy of Proof_Attempts is enclosed in another *Sentinel* parent object (which is how I map the JSON `check-tree` array).
 
 The whole thing can be imagined roughly like that:
+![Structure of Analyzed_Entity](https://raw.githubusercontent.com/HeisenbugLtd/spat/xrefs_%2326/doc/internal-data-format.png)
 
-```
-Analyzed_Entity: Proofs | Flows | The_Tree 
-                 |        |       |
-                 |        +-----> +- Flows_Sentinel
-                 |                   |  +- Flow_Item.T
-                 |                   |  +- Flow_Item.T
-                 |                   |  + ...
-                 +-----------------> +- Proofs_Sentinel
-                                        +- Proof_Item.T
-                                        |  +- Attempts_Sentinel
-                                        |     +- Proof_Attempt.T
-                                        |     +- Proof_Attempt.T
-                                        |     +- Proof_Attempt.T
-                                        |     +- ...
-                                        +- Proof_Item.T
-                                        |  +- Attempts_Sentinel
-                                        |     +- Proof_Attempt.T
-                                        |     +- ...
-                                        +- ...
-```
 ### Information Storage
 
 For the initially intended purpose, the tree to store this information is a good solution, albeit rather redundant at times.
