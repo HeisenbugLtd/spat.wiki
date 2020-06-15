@@ -12,8 +12,6 @@ Parsed data is stored on a per entity basis in the `SPARK_Info.T` type in a hash
 
 ### Structure of an `Analyzed_Entity`
 
-First of all, the stupid thing: Each entity stores the name of the file where it comes from. For now, the only time this field is needed is when trying to collect the timing data from a `SPARK 2020` file (the `2019` version had a global timings field, so there this wasn't needed).
-
 Each instance of an `Analyzed_Entity` contains a single tree (`Multiway_Tree`) which stores all entities. The nodes where certain entities start are marked with what I call *Sentinel* elements which collect information about their children. To simplify direct access, the `Cursor` to each of these *Sentinel* nodes is stored.
 
 The tricky part was that each `Proof_Item.T` has children, too, these are instances of  `Proof_Attempts.T`, corresponding to a path taken by the prover to prove it. An early version stored these within `Proof_Item.T` which is a logical solution, but this deemed inflexible, and relatively complex. So, instead, these items are stored within the same tree (which, honestly, was a bit of a headache to implement due to the way objects are being created, see `SPAT.Proof_Item.Add_To_Tree`). As with the other nodes, the hierarchy of Proof_Attempts is enclosed in another *Sentinel* parent object (which is how I map the JSON `check-tree` array).
