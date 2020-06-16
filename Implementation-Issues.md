@@ -2,7 +2,7 @@
 
 To decide which prover should be called first we need:
 
-* The file a given entity is concerned with.
+* The (source) file a given entity is concerned with.
 * The prover name(s) and their associated times which have been run on the _same check_.
 * The names of the provers the user would like to choose from
   * "Trivial" and possibly others (i.e. manual/interactive proofs don't help much)
