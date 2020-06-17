@@ -3,7 +3,7 @@
 All data types denoting an entity extracted from the JSON files are derived from a single `abstract tagged type` in `SPAT.Entity`.
 
 ## Inheritance Tree
-![Inheritance Tree](https://raw.githubusercontent.com/HeisenbugLtd/spat/xrefs_%2326/doc/inheritance-tree.png)
+![Inheritance Tree](https://raw.githubusercontent.com/HeisenbugLtd/spat/master/doc/inheritance-tree.png)
 These types map more or less directly to the JSON objects in the `.spark` files.
 
 ## Putting it together
@@ -17,7 +17,7 @@ Each instance of an `Analyzed_Entity` contains a single tree (`Multiway_Tree`) w
 The tricky part was that each `Proof_Item.T` has children, too, these are instances of  `Proof_Attempts.T`, corresponding to a path taken by the prover to prove it. An early version stored these within `Proof_Item.T` which is a logical solution, but this deemed inflexible, and relatively complex. So, instead, these items are stored within the same tree (which, honestly, was a bit of a headache to implement due to the way objects are being created, see `SPAT.Proof_Item.Add_To_Tree`). As with the other nodes, the hierarchy of Proof_Attempts is enclosed in another *Sentinel* parent object (which is how I map the JSON `check-tree` array).
 
 The whole thing can be imagined roughly like that:
-![Structure of Analyzed_Entity](https://raw.githubusercontent.com/HeisenbugLtd/spat/xrefs_%2326/doc/internal-data-format.png)
+![Structure of Analyzed_Entity](https://raw.githubusercontent.com/HeisenbugLtd/spat/master/doc/internal-data-format.png)
 
 ### Information Storage
 
