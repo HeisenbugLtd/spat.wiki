@@ -1,5 +1,3 @@
-# Issue #50 investigation
-
 Current suspicion is that the number of steps reported per prover in the check_tree array denotes a different value than the ones reported in the subsequent stats objects and it seems, the ones from the stats objects are the proper ones to use.
 
 Example (shortened to relevant parts):
