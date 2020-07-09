@@ -23,7 +23,7 @@ Example (shortened to relevant parts):
 }
 ```
 
-As can be seen here, while the time mostly matches (so far I've seen very minor differences which can probably be attributed to different set up times or something), the steps reported in the `check_tree` array is close to 9 million, while the `max_steps` from the `stats` object claims only about 10 thousand steps.
+As can be seen here, while the time mostly matches (so far I've seen very minor differences which can probably be attributed to different set up times or something), the steps reported in the `check_tree` array is close to 9 million, while the `max_steps` from the `stats` object claims only about 10 thousand steps. The relationship between these two values looks rather linear, so I am suspecting there is some scaling factor involved, probably to have a comparable number of steps independent of the actual prover's reported steps.
 
 It is unclear why there is this difference, but from the looks of it, the `stats/<prover_name>/max_steps` is the value that should be reported and used for comparisons etc., not the `check_tree/proof_attempts/<prover_name>/steps`.
 
