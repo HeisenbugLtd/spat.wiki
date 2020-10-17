@@ -71,11 +71,14 @@ for Proof_Switches ("saatana-crypto.adb") use ("--prover=Z3", "--steps=1", "--ti
 for Proof_Switches ("test_phelix_api.adb") use ("--prover=Z3", "--steps=1", "--timeout=1");
 ```
 
-The (almost) only difference is that SPAT now suggests to let run Z3 first with an even lower steps
-value. Which makes sense, because even where Z3 failed in the first run, it will now fail faster and
-can let CVC4 take over earlier than before.
+The (almost) only difference is that SPAT now suggests to let Z3 run first again. But of course,
+also with an even lower steps value. Which maybe even makes sense, when you consider the fact,
+even though we know that Z3 will definitely fail on some proofs, we may actually gain something
+overall, because even when Z3 inevitably will fail on certain verification conditions just like
+in the first run, it will now fail faster (literally), so CVC4 can take over earlier than before.
+The net result might be a gain in computing time...
 
-We should just try not to hit the timeouts too hard:
+Looking at the data, we should just try not to hit the timeouts too hard:
 
 ```
 saatana-crypto-phelix.spark              => (Flow  => 179.6 ms,
@@ -84,7 +87,7 @@ saatana-crypto-phelix.spark              => (Flow  => 179.6 ms,
 
 I mean, 1.9 is still less than 2, isn't it?
 
-So let's see: We can lower the steps values again, but to be on the safe side, let's leave the timeout
-at 3 seconds for now.
+So let's see: We switch the provers again and lower the steps values even more, but to be on the
+safe side, let's leave the timeout at 3 seconds.
 
 To be continued...
