@@ -91,3 +91,13 @@ So let's see: We switch the provers again and lower the steps values even more, 
 safe side, let's leave the timeout at 3 seconds.
 
 To be continued...
+
+Alrighty, that was not even a commercial break for me, but...
+
+real    1m39.221s
+user    2m28.087s
+sys     0m5.598s
+
+From initially ~10:26 min down to 5:45, and now we get 2:34 or so?
+
+That's like a 400% improvement. I must admit, I did not expect that. The first result was rather fine already...
