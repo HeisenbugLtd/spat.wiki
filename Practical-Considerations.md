@@ -56,6 +56,7 @@ Summary logged in /home/jellix/projects/Saatana/_build/gnatprove/gnatprove.out
 real    4m6.088s
 user    5m32.899s
 sys     0m10.707s
+```
 
 Not too shabby... In CPU time that's almost a 50% gain.
 
