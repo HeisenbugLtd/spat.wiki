@@ -1,5 +1,7 @@
 # Welcome to the spat wiki!
 
+## [[Practical Considerations]]
+
 ## A collection of improvement ideas
 
 ### [[Performance improvements]]
